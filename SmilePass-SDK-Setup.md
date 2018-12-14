@@ -14,10 +14,10 @@ You can now call SmilePass initialization method to either verify an existing us
 
 **Manual**
 
-1. Download SmilePass.framework from this repo.
+1. Download `SmilePass.framework` from this repo.
 
-2. Add SmilePass.framework in your project's Frameworks.
+2. Add `SmilePass.framework` in your project's Frameworks.
 
-3. Make sure SmilePass.framework is added into _Embedded binaries_ in your target's settings.
+3. Make sure `SmilePass.framework` is added into _Embedded binaries_ in your target's settings.
 
-4. SmilePass.framework is using [AFNetworking](https://github.com/AFNetworking/AFNetworking) for API calling, so in case if your are adding this framework manually, make sure AFNetworking is also added in your project.
+4. `SmilePass.framework` is using [AFNetworking](https://github.com/AFNetworking/AFNetworking) for API calling, so in case if your are adding this framework manually, make sure AFNetworking is also added in your projeeither manually or through cocoapodspods).
