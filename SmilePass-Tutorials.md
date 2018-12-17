@@ -38,7 +38,7 @@ Call register method with the instance of SmilePassClient. For example-
 
     smilePassObject?.register(parameters: dict, completion: { (response, smilePassError) in
         if smilePassError != nil {
-            print("Error Code - \(smilePassError?.errorCode ?? "") Error Message - \(smilePassError?.errorMessage ?? "") User Info - \(smilePassError?.userInfo ?? ["": ""])")
+            print("Error Code - \(smilePassError?.errorCode ?? "") Error Message - \(smilePassError?.errorMessage ?? "") User Info - \(smilePassError?.additionalData ?? ["": ""])")
         } else {
             if let resp = response as? [String: Any] {
                 print(resp)
@@ -84,7 +84,7 @@ Call verify method with the instance of SmilePassClient. For example-
 
     smilePassObject?.verify(parameters: dict, completion: { (response, smilePassError) in
             if smilePassError != nil {
-                print("Error Code - \(smilePassError?.errorCode ?? "") Error Message - \(smilePassError?.errorMessage ?? "") User Info - \(smilePassError?.userInfo ?? ["": ""])")
+                print("Error Code - \(smilePassError?.errorCode ?? "") Error Message - \(smilePassError?.errorMessage ?? "") User Info - \(smilePassError?.additionalData ?? ["": ""])")
             } else {
                 if let resp = response as? [String: Any] {
                     print(resp)
