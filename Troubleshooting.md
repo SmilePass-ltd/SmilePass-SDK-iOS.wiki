@@ -1,6 +1,6 @@
 # Troubleshooting
 
-# Issue by adding SmilePass SDK manually
+### Issue by adding SmilePass SDK manually
 
 If you are adding SmilePass SDK manually and if you have not added AFNetworking framework properly then you will get an error like this 
 
