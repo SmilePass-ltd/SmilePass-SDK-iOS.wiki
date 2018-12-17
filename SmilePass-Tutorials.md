@@ -4,7 +4,7 @@
 
 Create an instance of SmilePass rest client and pass API Key as follows:
 
-`let smilePassObject = try SmilePassClient(apiKey: "API_KEY")`
+`let smilePassObject = SmilePassClient(apiKey: "API_KEY")`
 
 ### Step 2. Handle ClientException
 
