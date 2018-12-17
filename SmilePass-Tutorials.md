@@ -22,8 +22,119 @@ This method will throw an exception `ClientException.invalidAPIKeyError` if the 
 
 ***
 
-# Registration
+# Features of SDK-
 
-***
+SmilePass SDK supports two main features-
 
-# Verification
+* [User Registration](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials/#user-registration)
+* User verification
+
+# User Registration
+
+To register a new user with face images you can use `register` method. There are a number of configurable steps of registration i.e. document, selfie etc.
+
+### Step 1. Call register method
+Call register method with the instance of SmilePassClient. For example-
+
+    smilePassObject?.register(parameters: dict, completion: { (response, smilePassError) in
+        if smilePassError != nil {
+            print("Error Code - \(smilePassError?.errorCode ?? "") Error Message - \(smilePassError?.errorMessage ?? "") User Info - \(smilePassError?.userInfo ?? ["": ""])")
+        } else {
+            if let resp = response as? [String: Any] {
+                print(resp)
+            }
+        }
+    })
+
+this method takes [String: Any] as argument and in response handler give 2 objects `response` and `smilePassError`
+
+`response` gives `JSON` and `smilePassError` is a custom `error` object.
+
+# SmilePassError
+
+`SmilePassError` is custom `error` `struct` which contains `errorCode`, `errorMessage` and `additionalData` (optional) (in case if there is some additional data for error)
+
+### Step 2. Register with step "document"
+To register a user with personal documents i.e. driving license, the first step will be "document". Following is the example [String: Any] to register a user's documents:
+
+`let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3", "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]`
+
+where documentId 3 is for driving license. Find the details of supported documents and their IDs [here](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS).
+
+### Step 3. Register with step "selfie"
+This is the mandatory and last step to register a new user. Here you need to send selfie(s) of the user. Following is the example [String: Any] to register a user:
+
+`let dict: [String: Any] = ["step" : "selfie", "uniqueKey" : "yourUniqueKey", "imageUrls": ["https://sampleImageUrl.com/testSelfie1.jpg"]]`
+
+In case of successful registration, you will get a JSON like this -
+
+     `{
+        "message": "Your request for registration has been submitted successfully"
+     }`
+
+that means, the registration request is submitted successfully. SmilePass is processing this request and will POST final result to webhook URL provided by you in the SmilePass dashboard. If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook](https://webhooks.com).
+
+If there is an error in registration, an exception will be thrown which you can handle as described above.
+
+# User verification
+You would use this feature where you are a service provider who knows the unique ID you want to authenticate against, but nothing else. SmilePass will handle the entire end-to-end process of authenticating the user.
+
+### Step 1. Call verify method
+Call verify method with the instance of SmilePassClient. For example-
+
+    smilePassObject?.verify(parameters: dict, completion: { (response, smilePassError) in
+            if smilePassError != nil {
+                print("Error Code - \(smilePassError?.errorCode ?? "") Error Message - \(smilePassError?.errorMessage ?? "") User Info - \(smilePassError?.userInfo ?? ["": ""])")
+            } else {
+                if let resp = response as? [String: Any] {
+                    print(resp)
+                }
+            }
+        })
+
+this method takes [String: Any] as argument and in response handler give 2 objects `response` and `smilePassError` similar to `register` method
+
+### Step 2. Verification JSON
+Following is the example `[String: Any]` of verification method-
+
+    let dict = ["uniqueKey" : "yourUniqueKey", "imageUrl": "https://sampleImageUrl.com/testSelfie.jpg"]
+
+Step 4. Handle Response
+You will get below JSON in `response` :
+
+If face matched successfully-
+
+    {
+        "status": true,
+        "confidenceScore": 0.85
+    }
+
+If face is not matched-
+
+    {
+        "status": false,
+        "message": "Face not match",
+        "confidenceScore": 0.21296
+    }
+
+where, _confidenceScore_ tells how likely two faces belong to the same person.
+
+If there is an error in verification, an exception will be thrown which you can handle as described in callback method above.
+
+# Common Errors
+
+There are two types of exceptions-
+
+*    **ClientException**- You need to handle this while instantiating SmilePass client and calling any feature method. SDK will raise this exception if there is any error found at the client side.
+*    **ServerException**- You will get this in the callback method when there is an error from the server side.
+
+
+Following are some common error codes and their meanings-
+
+| Error Code | Description |
+|-------------|--------|
+| INVALID_API_KEY | When the user is passing blank or invalid API Key to create SmilePass client
+| JSON_ERROR | When the user is sending empty JSON object
+| BAD_REQUEST | When some mandatory parameter is missing in request JSON 
+| USER_NOT_FOUND | When the user is not registered that you are trying to verify
+| UNKNOWN_ERROR | Any other unexpected error
