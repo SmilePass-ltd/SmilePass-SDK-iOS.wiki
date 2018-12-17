@@ -26,8 +26,8 @@ This method will throw an exception `ClientException.invalidAPIKeyError` if the 
 
 SmilePass SDK supports two main features-
 
-* [User Registration](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials/#user-registration)
-* User verification
+* [User Registration](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#user-registration)
+* [User verification](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#user-verification)
 
 # User Registration
 
@@ -57,14 +57,14 @@ this method takes [String: Any] as argument and in response handler give 2 objec
 ### Step 2. Register with step "document"
 To register a user with personal documents i.e. driving license, the first step will be "document". Following is the example [String: Any] to register a user's documents:
 
-`let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3", "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]`
+    let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3", "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]
 
 where documentId 3 is for driving license. Find the details of supported documents and their IDs [here](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS).
 
 ### Step 3. Register with step "selfie"
 This is the mandatory and last step to register a new user. Here you need to send selfie(s) of the user. Following is the example [String: Any] to register a user:
 
-`let dict: [String: Any] = ["step" : "selfie", "uniqueKey" : "yourUniqueKey", "imageUrls": ["https://sampleImageUrl.com/testSelfie1.jpg"]]`
+    let dict: [String: Any] = ["step" : "selfie", "uniqueKey" : "yourUniqueKey", "imageUrls": ["https://sampleImageUrl.com/testSelfie1.jpg"]]
 
 In case of successful registration, you will get a JSON like this -
 
@@ -74,7 +74,7 @@ In case of successful registration, you will get a JSON like this -
 
 that means, the registration request is submitted successfully. SmilePass is processing this request and will POST final result to webhook URL provided by you in the SmilePass dashboard. If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook](https://webhooks.com).
 
-If there is an error in registration, an exception will be thrown which you can handle as described above.
+If there is an error in registration, an exception will be thrown which you can handle as described[above](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#step-1-call-register-method).
 
 # User verification
 You would use this feature where you are a service provider who knows the unique ID you want to authenticate against, but nothing else. SmilePass will handle the entire end-to-end process of authenticating the user.
@@ -119,7 +119,7 @@ If face is not matched-
 
 where, _confidenceScore_ tells how likely two faces belong to the same person.
 
-If there is an error in verification, an exception will be thrown which you can handle as described in callback method above.
+If there is an error in verification, an exception will be thrown which you can handle as described in callback method [above](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#step-1-call-verify-method).
 
 # Common Errors
 
