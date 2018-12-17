@@ -57,14 +57,14 @@ this method takes [String: Any] as argument and in response handler give 2 objec
 ### Step 2. Register with step "document"
 To register a user with personal documents i.e. driving license, the first step will be "document". Following is the example [String: Any] to register a user's documents:
 
-    let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3", "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]
+    let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3", "callbackUrl": "https://example.com/my/webhook/endpoint", "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]
 
 where documentId 3 is for driving license. Find the details of supported documents and their IDs [here](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS).
 
 ### Step 3. Register with step "selfie"
 This is the mandatory and last step to register a new user. Here you need to send selfie(s) of the user. Following is the example [String: Any] to register a user:
 
-    let dict: [String: Any] = ["step" : "selfie", "uniqueKey" : "yourUniqueKey", "imageUrls": ["https://sampleImageUrl.com/testSelfie1.jpg"]]
+    let dict: [String: Any] = ["step" : "selfie", "uniqueKey" : "yourUniqueKey", "callbackUrl": "https://example.com/my/webhook/endpoint", "imageUrls": ["https://sampleImageUrl.com/testSelfie1.jpg"]]
 
 In case of successful registration, you will get a JSON like this -
 
