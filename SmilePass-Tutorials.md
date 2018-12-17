@@ -74,7 +74,7 @@ In case of successful registration, you will get a JSON like this -
 
 that means, the registration request is submitted successfully. SmilePass is processing this request and will POST final result to webhook URL provided by you in the SmilePass dashboard. If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook](https://webhooks.com).
 
-If there is an error in registration, an exception will be thrown which you can handle as described[above](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#step-1-call-register-method).
+If there is an error in registration, an exception will be thrown which you can handle as described [above](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#step-1-call-register-method).
 
 # User verification
 You would use this feature where you are a service provider who knows the unique ID you want to authenticate against, but nothing else. SmilePass will handle the entire end-to-end process of authenticating the user.
