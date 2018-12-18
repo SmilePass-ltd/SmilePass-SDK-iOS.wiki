@@ -8,7 +8,7 @@ This guide is a quick start to add SmilePass biometric verification to Xcode Pro
 
 Your application needs an API key to access the features of SmilePass SDK. You can use it with any of your applications that use SmilePass Mobile SDKs and Cloud APIs. It supports an unlimited number of users. To get API KEY, [Contact](https://smile-pass.com/contact) SmilePass
 
-# Add SmilePass to your app
+# Add SmilePass to your application
 
 There are 2 ways for setting up SmilePass SDK in your project -
 
