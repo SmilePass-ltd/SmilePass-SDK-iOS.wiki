@@ -52,10 +52,6 @@ this method takes [String: Any] as argument and in response handler give 2 objec
 
 `response` gives `JSON` and `smilePassError` is a custom `error` object.
 
-# SmilePassError
-
-`SmilePassError` is custom `error` `struct` which contains `errorCode`, `errorMessage` and `additionalData` (optional) (in case if there is some additional data for error)
-
 ### Step 2. Register with step "document"
 To register a user with personal documents i.e. driving license, the first step will be "document". Following is the example [String: Any] to register a user's documents:
 
@@ -77,6 +73,10 @@ In case of successful registration, you will get a JSON like this -
 that means, the registration request is submitted successfully. SmilePass is processing this request and will POST final result to webhook URL provided by you in the SmilePass dashboard. If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook](https://webhooks.com).
 
 If there is an error in registration, an exception will be thrown which you can handle as described [above](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#step-1-call-register-method).
+
+# SmilePassError
+
+`SmilePassError` is custom `error` `struct` which contains `errorCode`, `errorMessage` and `additionalData` (optional) (in case if there is some additional data for error)
 
 # User verification
 You would use this feature where you are a service provider who knows the unique ID you want to authenticate against, but nothing else. SmilePass will handle the entire end-to-end process of authenticating the user.
