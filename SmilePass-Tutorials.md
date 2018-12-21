@@ -55,7 +55,7 @@ this method takes [String: Any] as argument and in response handler give 2 objec
 ### Step 2. Register with step "document"
 To register a user with personal documents i.e. driving license, the first step will be "document". Following is the example [String: Any] to register a user's documents:
 
-    let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3", "callbackUrl": "https://example.com/my/webhook/endpoint", "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]
+    let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3",  "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]
 
 where documentId 3 is for driving license. Find the details of supported documents and their IDs [here](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS).
 
@@ -70,7 +70,7 @@ In case of successful registration, you will get a JSON like this -
         "message": "Your request for registration has been submitted successfully"
      }`
 
-that means, the registration request is submitted successfully. SmilePass is processing this request and will POST final result to webhook URL provided by you in the SmilePass dashboard. If you are not aware of webhook in SmilePass, please visit [SmilePass Webhook](https://webhooks.com).
+that means the registration request is submitted successfully. SmilePass is processing this request and will POST final JSON result to webhook URL provided by you in the callbackUrl parameter after completing this process.
 
 If there is an error in registration, an exception will be thrown which you can handle as described [above](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS/wiki/SmilePass-Tutorials#step-1-call-register-method).
 
