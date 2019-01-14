@@ -63,7 +63,7 @@ To register a user with personal documents i.e. driving license, the first step 
 
     let dict: [String: Any] = ["step" : "document", "uniqueKey" : "yourUniqueKey", "documentId": "3",  "frontImageUrl": "https://sampleImageUrl.com/frontImage.jpg", "backImageUrl": "https://sampleImageUrl.com/backImage.jpg"]
 
-where documentId 3 is for driving license. Find the details of supported documents and their IDs [here](https://github.com/SmilePass-ltd/SmilePass-SDK-iOS).
+where documentId 3 is for driving license. The list of supported documents, their document IDs and required image URL parameters are as follows:
 
 | Document | ID | Required Images |
 |-------------|--------|-------------|
