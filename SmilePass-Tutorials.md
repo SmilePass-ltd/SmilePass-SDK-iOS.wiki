@@ -6,6 +6,12 @@ Create an instance of SmilePass rest client and pass API Key as follows:
 
 `let smilePassObject = SmilePassClient(apiKey: "API_KEY")`
 
+If you want to set server base URL of different environment i.e. dev server during development time, you can pass it in second argument as follows:
+
+`let smilePassObject = SmilePassClient(apiKey: "API_KEY", baseURL: "SERVER_URL")`
+
+The default server URL is the production URL.
+
 ### Step 2. Handle ClientException
 
 You need to handle ClientException for creating an instance and calling any method of SmilePass
@@ -62,7 +68,12 @@ where documentId 3 is for driving license. Find the details of supported documen
 | Document | ID | Required Images |
 |-------------|--------|-------------|
 | Passport | 1 | `frontImageUrl`
+| Identity Card | 2 | `frontImageUrl` `backImageUrl`
 | Driving License | 3 | `frontImageUrl` `backImageUrl`
+
+**Post Multiple Documents-** To post multiple documents, execute this method one by one multiple time with different documentId and images. 
+
+**Note-** For posting images, we support image URLs only. Base64 or any other format is not supported in any feature method.
 
 ### Step 3. Register with step "selfie"
 This is the mandatory and last step to register a new user. Here you need to send selfie(s) of the user. Following is the example [String: Any] to register a user:
