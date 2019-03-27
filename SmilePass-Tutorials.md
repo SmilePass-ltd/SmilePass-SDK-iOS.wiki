@@ -4,13 +4,19 @@
 
 Create an instance of SmilePass rest client and pass API Key as follows:
 
-`let smilePassObject = SmilePassClient(apiKey: "API_KEY")`
+    let smilePassObject = SmilePassClient(apiKey: "API_KEY")
 
-If you want to set server base URL of different environment i.e. dev server during development time, you can pass it in second argument as follows:
+The default server URL is the production URL. If you want to set server base URL of different environment i.e. demo server during development time, you can pass it in second argument as follows:
 
-`let smilePassObject = SmilePassClient(apiKey: "API_KEY", baseURL: "SERVER_URL")`
+    let smilePassObject = SmilePassClient(apiKey: "API_KEY", baseURL: "SERVER_URL")
 
-The default server URL is the production URL.
+For example, to use our demo server, you can initialize the SDK as follows-
+
+    let smilePassObject = SmilePassClient(apiKey: "API_KEY", baseURL: "https://api-demo.smile-pass.com")
+
+Where, https://api-demo.smile-pass.com is the SmilePass demo server URL.
+
+To get API Key of demo server, contact [SmilePass](https://smile-pass.com/contact)
 
 ### Step 2. Handle ClientException
 
